@@ -561,17 +561,17 @@
     .filter-pills {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .filter-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      min-height: 32px;
-      padding: 5px 9px;
-      border-radius: 6px;
+      gap: 5px;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
@@ -585,7 +585,8 @@
 
     .filter-btn:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.08);
       transform: translateY(-1px);
     }
 
@@ -596,7 +597,8 @@
     .filter-btn.active {
       color: var(--text-primary);
       background: var(--accent-soft);
-      border-color: var(--border-neutral);
+      border-color: var(--border-neutral-hover);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
 
     .filter-count {
@@ -609,46 +611,51 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .sort-select {
-      height: 34px;
-      padding: 0 26px 0 10px;
-      border-radius: 6px;
+      height: 30px;
+      min-width: 92px;
+      max-width: 120px;
+      padding: 0 22px 0 9px;
+      border-radius: 7px;
       border: 1px solid var(--border-neutral);
       background-color: var(--bg-elevated);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
       outline: none;
       touch-action: manipulation;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
 
     .sort-select:hover,
     .sort-select:focus {
       color: var(--text-primary);
       border-color: var(--border-neutral-hover);
+      background-color: var(--bg-hover);
     }
 
     .view-toggle {
       display: inline-flex;
       align-items: center;
       padding: 2px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border-neutral);
       background: var(--bg-elevated);
     }
 
     .view-btn {
-      width: 34px;
-      height: 30px;
+      width: 28px;
+      height: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: none;
-      border-radius: 4px;
+      border-radius: 5px;
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
@@ -809,19 +816,35 @@
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 11px;
       color: var(--text-muted);
-      width: 54px;
+      width: 52px;
     }
 
     .col-name {
       font-weight: 500;
       color: var(--text-primary);
+      width: 26%;
+    }
+
+    .col-pity {
+      width: 34%;
+    }
+
+    .col-tier {
+      width: 14%;
+    }
+
+    .col-status {
+      width: 20%;
+      text-align: right;
     }
 
     .pity-cell {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 9px;
-      min-width: 132px;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
+      min-width: 120px;
     }
 
     .pity-num {
@@ -1044,48 +1067,66 @@
       .toolbar {
         flex-direction: column;
         align-items: stretch;
-        gap: 9px;
+        gap: 8px;
         padding: 10px 12px;
       }
       .filter-pills {
         width: 100%;
+        display: flex;
         flex-wrap: wrap;
+        justify-content: flex-start;
         overflow-x: visible;
-        gap: 4px;
+        gap: 5px;
       }
       .filter-btn {
-        min-height: 30px;
-        padding: 4px 8px;
-        font-size: 11px;
+        min-height: 27px;
+        padding: 3.5px 8px;
+        font-size: 10.5px;
+        border-radius: 7px;
+        border-color: rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.025);
         white-space: nowrap;
+      }
+      .filter-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--border-neutral-hover);
       }
       .toolbar-right {
         width: 100%;
-        justify-content: space-between;
-        gap: 8px;
+        justify-content: flex-end;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
       }
       .sort-select {
-        flex: 1;
-        height: 34px;
-        font-size: 12px;
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 88px;
+        height: 29px;
+        font-size: 11px;
+        padding: 0 18px 0 8px;
       }
       .view-btn {
-        width: 34px;
-        height: 30px;
+        width: 28px;
+        height: 25px;
       }
       .grid-wrap {
-        padding: 12px;
+        padding: 10px;
       }
       .pill-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        gap: 6px;
       }
       .pull-pill {
         min-height: 0;
-        padding: 9px 12px;
+        padding: 7px 8px;
+        gap: 4px;
       }
       .pull-name {
-        font-size: 12.5px;
+        font-size: 10.5px;
+      }
+      .pull-pity {
+        font-size: 10.5px;
       }
     }
 
@@ -1147,7 +1188,17 @@
 
     @media (max-width: 380px) {
       .pill-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .pull-pill {
+        padding: 6px 7px;
+      }
+      .pull-name {
+        font-size: 10.5px;
+      }
+      .pull-pity {
+        font-size: 10px;
       }
       .top-bar {
         flex-direction: column;
@@ -1345,7 +1396,7 @@
       'Mona',
       'Qiqi',
       'Tighnari',
-      'Mizuki'
+      'Yumemizuki Mizuki'
     ]);
 
     // Read-only pull data (edit code directly to add/remove pulls)
@@ -1368,7 +1419,7 @@
       { name: 'Tighnari', pity: 42, status: 'standard' },
       { name: 'Skirk', pity: 76, status: 'guaranteed' },
       { name: 'Chasca', pity: 51, status: 'won' },
-      { name: 'Mizuki', pity: 60, status: 'standard' },
+      { name: 'Yumemizuki Mizuki', pity: 60, status: 'standard' },
       { name: 'Lauma', pity: 25, status: 'guaranteed' },
       { name: 'Yelan', pity: 76, status: 'won' },
       { name: 'Diluc', pity: 76, status: 'standard' },
@@ -1433,7 +1484,7 @@
     function getStatusLabel(status) {
       if (status === 'won') return '50/50 Won';
       if (status === 'rateup') return 'Rate-up';
-      if (status === 'radiance') return 'Radiance';
+      if (status === 'radiance') return 'Capturing Radiance';
       if (status === 'guaranteed') return 'Guaranteed';
       if (status === 'standard') return 'Lost 50/50';
       if (status === 'anniversary') return 'Anniversary';
@@ -1496,7 +1547,7 @@
       document.getElementById('winLabelText').textContent = isWeapon ? 'Rate-up' : '50/50 Won';
       document.getElementById('winTooltipText').textContent = isWeapon
         ? 'Featured 5★ weapon obtained on the Epitomized Path / rate-up banner.'
-        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Mizuki.';
+        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Yumemizuki Mizuki.';
     }
 
     function renderFilters() {
@@ -1587,10 +1638,10 @@
               <thead>
                 <tr>
                   <th class="col-index">#</th>
-                  <th>Name</th>
-                  <th>Pity Meter</th>
+                  <th class="col-name">Name</th>
+                  <th class="col-pity">Pity Meter</th>
                   <th class="col-tier">Tier</th>
-                  <th>Status</th>
+                  <th class="col-status">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -1605,7 +1656,7 @@
                     <tr class="${stateClass}" style="animation-delay: ${delay}ms;">
                       <td class="col-index">#${String(p.index).padStart(2, '0')}</td>
                       <td class="col-name">${p.name}</td>
-                      <td>
+                      <td class="col-pity">
                         <div class="pity-cell">
                           <span class="pity-num ${isFree ? 'pity-free' : `pity-${band}`}">${isFree ? '—' : p.pity}</span>
                           <div class="pity-track">
@@ -1614,7 +1665,7 @@
                         </div>
                       </td>
                       <td class="tier-label col-tier">${isFree ? 'Anniversary' : getTierLabel(p.pity)}</td>
-                      <td>
+                      <td class="col-status">
                         <span class="status-chip ${stateClass}">
                           <span class="status-dot"></span>
                           ${getStatusLabel(p.status)}
