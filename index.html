@@ -772,12 +772,12 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     thead th {
       text-align: left;
-      padding: 9px 14px;
+      padding: 11px 18px;
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.05em;
@@ -807,57 +807,59 @@
     }
 
     tbody td {
-      padding: 10px 14px;
+      padding: 11px 18px;
       vertical-align: middle;
       white-space: nowrap;
     }
 
     .col-index {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      width: 52px;
+      width: 60px;
     }
 
     .col-name {
       font-weight: 500;
+      font-size: 13.5px;
       color: var(--text-primary);
-      width: 26%;
+      width: 24%;
     }
 
     .col-pity {
-      width: 34%;
+      width: 38%;
     }
 
     .col-tier {
       width: 14%;
+      text-align: center;
     }
 
     .col-status {
-      width: 20%;
+      width: 18%;
       text-align: right;
     }
 
     .pity-cell {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      max-width: 260px;
-      min-width: 120px;
+      max-width: 100%;
+      min-width: 140px;
     }
 
     .pity-num {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      width: 24px;
+      width: 26px;
       text-align: right;
     }
 
     .pity-track {
       flex: 1;
-      height: 5px;
+      height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.07);
       overflow: hidden;
@@ -875,17 +877,17 @@
     .pity-fill.high { background: var(--pity-high); }
 
     .tier-label {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
     .status-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
+      gap: 6px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
       background: rgba(255, 255, 255, 0.04);
@@ -1396,7 +1398,7 @@
       'Mona',
       'Qiqi',
       'Tighnari',
-      'Yumemizuki Mizuki'
+      'Mizuki'
     ]);
 
     // Read-only pull data (edit code directly to add/remove pulls)
@@ -1419,7 +1421,8 @@
       { name: 'Tighnari', pity: 42, status: 'standard' },
       { name: 'Skirk', pity: 76, status: 'guaranteed' },
       { name: 'Chasca', pity: 51, status: 'won' },
-      { name: 'Yumemizuki Mizuki', pity: 60, status: 'standard' },
+      { name: 'Mizuki', pity: 60, status: 'anniversary' },
+      { name: 'Mizuki', pity: 60, status: 'standard' },
       { name: 'Lauma', pity: 25, status: 'guaranteed' },
       { name: 'Yelan', pity: 76, status: 'won' },
       { name: 'Diluc', pity: 76, status: 'standard' },
@@ -1434,6 +1437,7 @@
       { name: 'Linnea', pity: 24, status: 'guaranteed' },
       { name: 'Tighnari', pity: 79, status: 'standard' },
       { name: 'Odette', pity: 79, status: 'guaranteed' },
+      { name: 'Varesa', pity: 79, status: 'anniversary' },
       { name: 'Mitya', pity: 79, status: 'won' },
       { name: 'Anastasya', pity: 76, status: 'won' },
       { name: 'Anastasya', pity: 2, status: 'won' },
@@ -1547,7 +1551,7 @@
       document.getElementById('winLabelText').textContent = isWeapon ? 'Rate-up' : '50/50 Won';
       document.getElementById('winTooltipText').textContent = isWeapon
         ? 'Featured 5★ weapon obtained on the Epitomized Path / rate-up banner.'
-        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Yumemizuki Mizuki.';
+        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Mizuki.';
     }
 
     function renderFilters() {
