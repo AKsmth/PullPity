@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wish History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #090a0f;
+      --bg-surface: #11131a;
+      --bg-elevated: #161922;
+      --bg-hover: #1b1f2b;
+      --border-neutral: rgba(255, 255, 255, 0.08);
+      --border-neutral-hover: rgba(255, 255, 255, 0.16);
+      --text-primary: #eef1f7;
+      --text-secondary: #9ba3b4;
+      --text-muted: #687082;
+      --pity-early: #34d399;
+      --pity-mid: #fbbf24;
+      --pity-high: #f87171;
+      --accent-soft: rgba(255, 255, 255, 0.09);
+      --radius-card: 12px;
+      --radius-pill: 999px;
+
+      /* Filter-matched pull colors (edit hex/rgba values side-by-side) */
+      --match-win-color: #249afb;      --match-radiance-color: #f834bd;  --match-anniv-color: #ffffff;
+      --match-early-color: #3ece1a;    --match-high-color: #c45718;      --match-loss-color: #e00808;
+
+      /* Filter-matched pull palettes (derived from the root colors above) */
+      --match-win-accent: var(--match-win-color);
+      --match-win-soft: color-mix(in srgb, var(--match-win-color) 32%, #ffffff);
+      --match-win-border: color-mix(in srgb, var(--match-win-color) 42%, transparent);
+      --match-win-glow-a: color-mix(in srgb, var(--match-win-color) 14%, transparent);
+      --match-win-glow-b: color-mix(in srgb, var(--match-win-color) 28%, transparent);
+      --match-win-shadow-a: color-mix(in srgb, var(--match-win-color) 20%, transparent);
+      --match-win-shadow-b: color-mix(in srgb, var(--match-win-color) 36%, transparent);
+      --match-win-sheen: color-mix(in srgb, var(--match-win-color) 16%, transparent);
+      --match-win-row-tint: color-mix(in srgb, var(--match-win-color) 5.5%, transparent);
+      --match-win-row-tint-hover: color-mix(in srgb, var(--match-win-color) 9.5%, transparent);
+
+      --match-radiance-accent: var(--match-radiance-color);
+      --match-radiance-soft: color-mix(in srgb, var(--match-radiance-color) 32%, #ffffff);
+      --match-radiance-border: color-mix(in srgb, var(--match-radiance-color) 42%, transparent);
+      --match-radiance-glow-a: color-mix(in srgb, var(--match-radiance-color) 14%, transparent);
+      --match-radiance-glow-b: color-mix(in srgb, var(--match-radiance-color) 28%, transparent);
+      --match-radiance-shadow-a: color-mix(in srgb, var(--match-radiance-color) 20%, transparent);
+      --match-radiance-shadow-b: color-mix(in srgb, var(--match-radiance-color) 36%, transparent);
+      --match-radiance-sheen: color-mix(in srgb, var(--match-radiance-color) 16%, transparent);
+      --match-radiance-row-tint: color-mix(in srgb, var(--match-radiance-color) 5.5%, transparent);
+      --match-radiance-row-tint-hover: color-mix(in srgb, var(--match-radiance-color) 9.5%, transparent);
+
+      --match-anniv-accent: var(--match-anniv-color);
+      --match-anniv-soft: color-mix(in srgb, var(--match-anniv-color) 32%, #ffffff);
+      --match-anniv-border: color-mix(in srgb, var(--match-anniv-color) 42%, transparent);
+      --match-anniv-glow-a: color-mix(in srgb, var(--match-anniv-color) 14%, transparent);
+      --match-anniv-glow-b: color-mix(in srgb, var(--match-anniv-color) 28%, transparent);
+      --match-anniv-shadow-a: color-mix(in srgb, var(--match-anniv-color) 20%, transparent);
+      --match-anniv-shadow-b: color-mix(in srgb, var(--match-anniv-color) 36%, transparent);
+      --match-anniv-sheen: color-mix(in srgb, var(--match-anniv-color) 16%, transparent);
+      --match-anniv-row-tint: color-mix(in srgb, var(--match-anniv-color) 5.5%, transparent);
+      --match-anniv-row-tint-hover: color-mix(in srgb, var(--match-anniv-color) 9.5%, transparent);
+
+      --match-early-accent: var(--match-early-color);
+      --match-early-soft: color-mix(in srgb, var(--match-early-color) 32%, #ffffff);
+      --match-early-border: color-mix(in srgb, var(--match-early-color) 42%, transparent);
+      --match-early-glow-a: color-mix(in srgb, var(--match-early-color) 14%, transparent);
+      --match-early-glow-b: color-mix(in srgb, var(--match-early-color) 28%, transparent);
+      --match-early-shadow-a: color-mix(in srgb, var(--match-early-color) 20%, transparent);
+      --match-early-shadow-b: color-mix(in srgb, var(--match-early-color) 36%, transparent);
+      --match-early-sheen: color-mix(in srgb, var(--match-early-color) 16%, transparent);
+      --match-early-row-tint: color-mix(in srgb, var(--match-early-color) 5.5%, transparent);
+      --match-early-row-tint-hover: color-mix(in srgb, var(--match-early-color) 9.5%, transparent);
+
+      --match-high-accent: var(--match-high-color);
+      --match-high-soft: color-mix(in srgb, var(--match-high-color) 32%, #ffffff);
+      --match-high-border: color-mix(in srgb, var(--match-high-color) 42%, transparent);
+      --match-high-glow-a: color-mix(in srgb, var(--match-high-color) 14%, transparent);
+      --match-high-glow-b: color-mix(in srgb, var(--match-high-color) 28%, transparent);
+      --match-high-shadow-a: color-mix(in srgb, var(--match-high-color) 20%, transparent);
+      --match-high-shadow-b: color-mix(in srgb, var(--match-high-color) 36%, transparent);
+      --match-high-sheen: color-mix(in srgb, var(--match-high-color) 16%, transparent);
+      --match-high-row-tint: color-mix(in srgb, var(--match-high-color) 5.5%, transparent);
+      --match-high-row-tint-hover: color-mix(in srgb, var(--match-high-color) 9.5%, transparent);
+
+      --match-loss-accent: var(--match-loss-color);
+      --match-loss-soft: color-mix(in srgb, var(--match-loss-color) 32%, #ffffff);
+      --match-loss-border: color-mix(in srgb, var(--match-loss-color) 42%, transparent);
+      --match-loss-glow-a: color-mix(in srgb, var(--match-loss-color) 14%, transparent);
+      --match-loss-glow-b: color-mix(in srgb, var(--match-loss-color) 28%, transparent);
+      --match-loss-shadow-a: color-mix(in srgb, var(--match-loss-color) 20%, transparent);
+      --match-loss-shadow-b: color-mix(in srgb, var(--match-loss-color) 36%, transparent);
+      --match-loss-sheen: color-mix(in srgb, var(--match-loss-color) 16%, transparent);
+      --match-loss-row-tint: color-mix(in srgb, var(--match-loss-color) 5.5%, transparent);
+      --match-loss-row-tint-hover: color-mix(in srgb, var(--match-loss-color) 9.5%, transparent);
+
+      /* Background ambient orbs */
+      --orb-a: rgba(99, 102, 241, 0.12);
+      --orb-b: rgba(56, 189, 248, 0.09);
+      --orb-c: rgba(251, 191, 36, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      max-width: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100dvh;
+      padding: calc(28px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+      position: relative;
+      overflow-x: clip;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(255, 255, 255, 0.065), transparent),
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.04), transparent 45%),
+        linear-gradient(180deg, #090a0f 0%, #0b0d14 60%, #090a0f 100%);
+      background-size: 140% 140%, 135% 135%, 135% 135%, 100% 100%;
+      background-attachment: fixed;
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+    }
+
+    /* Ambient background layer (aurora orbs + subtle star/grain veil) */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(72px);
+      opacity: 0.85;
+      will-change: transform;
+    }
+
+    .bg-orb--a {
+      width: 460px;
+      height: 460px;
+      top: -140px;
+      left: 12%;
+      background: radial-gradient(circle, var(--orb-a), transparent 70%);
+      animation: orbFloatA 22s ease-in-out infinite;
+    }
+
+    .bg-orb--b {
+      width: 520px;
+      height: 520px;
+      right: -120px;
+      top: 18%;
+      background: radial-gradient(circle, var(--orb-b), transparent 70%);
+      animation: orbFloatB 26s ease-in-out infinite;
+    }
+
+    .bg-orb--c {
+      width: 380px;
+      height: 380px;
+      bottom: -140px;
+      left: 28%;
+      background: radial-gradient(circle, var(--orb-c), transparent 70%);
+      animation: orbFloatC 20s ease-in-out infinite;
+    }
+
+    .bg-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.35), transparent),
+        radial-gradient(1px 1px at 38% 68%, rgba(255, 255, 255, 0.25), transparent),
+        radial-gradient(1.2px 1.2px at 67% 31%, rgba(255, 255, 255, 0.32), transparent),
+        radial-gradient(1px 1px at 84% 74%, rgba(255, 255, 255, 0.22), transparent),
+        radial-gradient(1px 1px at 52% 12%, rgba(255, 255, 255, 0.28), transparent),
+        radial-gradient(1.2px 1.2px at 24% 86%, rgba(255, 255, 255, 0.2), transparent);
+      opacity: 0.45;
+      animation: starTwinkle 9s ease-in-out infinite alternate;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @keyframes ambientDrift {
+      0% { background-position: 50% 0%, 85% 20%, 15% 75%, 0% 0%; }
+      50% { background-position: 56% 7%, 78% 28%, 22% 68%, 0% 0%; }
+      100% { background-position: 44% 3%, 90% 14%, 12% 82%, 0% 0%; }
+    }
+
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(55px, 38px, 0) scale(1.08); }
+    }
+
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-65px, 46px, 0) scale(0.94); }
+    }
+
+    @keyframes orbFloatC {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(42px, -44px, 0) scale(1.06); }
+    }
+
+    @keyframes starTwinkle {
+      0% { opacity: 0.25; transform: translateY(0); }
+      100% { opacity: 0.6; transform: translateY(-6px); }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(7px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes surfaceScan {
+      0% { transform: translateX(-120%); }
+      60%, 100% { transform: translateX(240%); }
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes valuePop {
+      0% { opacity: 0.45; transform: translateY(3px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes titleBreath {
+      0%, 100% { text-shadow: 0 0 0 rgba(238, 241, 247, 0); }
+      50% { text-shadow: 0 0 18px rgba(238, 241, 247, 0.14); }
+    }
+
+    @keyframes panelSwap {
+      from { opacity: 0.55; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleX(0); transform-origin: left center; }
+      to { transform: scaleX(1); transform-origin: left center; }
+    }
+
+    @keyframes matchSheen {
+      0% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+      55%, 100% {
+        transform: translateX(260%) skewX(-20deg);
+      }
+    }
+
+    @keyframes matchPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px var(--match-glow-a), 0 4px 14px -6px var(--match-shadow-a);
+      }
+      50% {
+        box-shadow: 0 0 0 1px var(--match-glow-b), 0 6px 18px -6px var(--match-shadow-b);
+      }
+    }
+
+    .anim-item {
+      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* 1. Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      animation: titleBreath 5.5s ease-in-out infinite;
+    }
+
+    .banner-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .banner-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .banner-tab:hover {
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .banner-tab:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .banner-tab.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .banner-count {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* 2. Refined 6-Column Analytics Bar */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: var(--bg-surface);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-card);
+      position: relative;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .metrics-bar::before,
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: surfaceScan 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .metric-cell {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      border-right: 1px solid var(--border-neutral);
+      transition: background-color 0.2s ease;
+    }
+
+    .metric-cell:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-label-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .metric-label-row svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      opacity: 0.72;
+      animation: iconFloat 3.8s ease-in-out infinite;
+    }
+
+    .metric-cell:nth-child(2) .metric-label-row svg { animation-delay: 0.3s; }
+    .metric-cell:nth-child(3) .metric-label-row svg { animation-delay: 0.6s; }
+    .metric-cell:nth-child(4) .metric-label-row svg { animation-delay: 0.9s; }
+    .metric-cell:nth-child(5) .metric-label-row svg { animation-delay: 1.2s; }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .metric-value.is-updated {
+      animation: valuePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-badge {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-secondary);
+    }
+
+    /* Info Tooltip (Strictly hidden until hover/focus) */
+    .info-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: help;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .info-trigger:hover,
+    .info-trigger:focus-visible {
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .info-tooltip {
+      position: absolute;
+      bottom: calc(100% + 9px);
+      right: -8px;
+      width: min(245px, calc(100vw - 36px));
+      max-width: 260px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #181c26;
+      border: 1px solid var(--border-neutral-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      line-height: 1.45;
+      white-space: normal;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .info-trigger:hover .info-tooltip,
+    .info-trigger:focus-visible .info-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* 3. Main Container & Minimized Toolbar */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-neutral);
+      background: rgba(255, 255, 255, 0.015);
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .filter-btn.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      border-color: var(--border-neutral);
+    }
+
+    .filter-count {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .toolbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sort-select {
+      height: 34px;
+      padding: 0 26px 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-neutral);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .sort-select:hover,
+    .sort-select:focus {
+      color: var(--text-primary);
+      border-color: var(--border-neutral-hover);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border-neutral);
+      background: var(--bg-elevated);
+    }
+
+    .view-btn {
+      width: 34px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .view-btn.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    /* 4. Pill Grid View */
+    .grid-wrap {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
+      gap: 9px;
+      align-content: start;
+    }
+
+    .pull-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.005)), var(--bg-elevated);
+      border: 1px solid var(--border-neutral);
+      animation: cardEntrance 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .pull-pill:hover {
+      border-color: var(--border-neutral-hover);
+      background: var(--bg-hover);
+      transform: translateY(-2px) scale(1.012);
+      box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.9);
+    }
+
+    .pull-pill.is-match {
+      position: relative;
+      overflow: hidden;
+      border-color: var(--match-accent);
+      background:
+        radial-gradient(120% 140% at 50% 0%, var(--match-glow-b), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
+        var(--bg-elevated);
+      box-shadow:
+        inset 0 0 0 1px var(--match-glow-a),
+        0 0 18px -4px var(--match-shadow-b);
+      animation: cardEntrance 0.32s cubic-bezier(0.22, 1, 0.36, 1) both, matchPulse 4.2s ease-in-out 0.35s infinite;
+    }
+
+    .pull-pill.is-match::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, var(--match-sheen), transparent);
+      animation: matchSheen 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pull-pill.is-dimmed {
+      opacity: 0.34;
+      filter: saturate(0.28);
+      border-color: rgba(255, 255, 255, 0.05);
+      background: var(--bg-surface);
+      box-shadow: none;
+    }
+
+    .pull-pill.is-match::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 44%;
+      background: linear-gradient(90deg, transparent, var(--match-sheen), transparent);
+      animation: matchSheen 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pull-pill.is-dimmed {
+      opacity: 0.32;
+      filter: saturate(0.45);
+    }
+
+    .pull-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pull-pity {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .pity-early { color: var(--pity-early); }
+    .pity-mid { color: var(--pity-mid); }
+    .pity-high { color: var(--pity-high); }
+    .pity-free { color: var(--text-secondary); }
+
+    /* 5. Rich & Dense Table View (No Primogems) */
+    .table-wrap {
+      width: 100%;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 9px 14px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border-neutral);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background-color 0.14s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.012);
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .col-index {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      width: 54px;
+    }
+
+    .col-name {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .pity-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 132px;
+    }
+
+    .pity-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      width: 24px;
+      text-align: right;
+    }
+
+    .pity-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .pity-fill {
+      height: 100%;
+      border-radius: 999px;
+      animation: barGrow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pity-fill.early { background: var(--pity-early); }
+    .pity-fill.mid { background: var(--pity-mid); }
+    .pity-fill.high { background: var(--pity-high); }
+
+    .tier-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    tbody tr.is-match {
+      background: linear-gradient(90deg, var(--match-row-tint), rgba(255, 255, 255, 0.008) 65%, transparent);
+    }
+
+    tbody tr.is-match:hover {
+      background: linear-gradient(90deg, var(--match-row-tint-hover), rgba(255, 255, 255, 0.02) 75%, var(--bg-hover));
+    }
+
+    tbody tr.is-match .col-name {
+      color: var(--match-soft);
+    }
+
+    tbody tr.is-dimmed {
+      opacity: 0.32;
+      filter: saturate(0.45);
+    }
+
+    .status-chip.is-match {
+      position: relative;
+      overflow: hidden;
+      color: var(--match-accent);
+      background: var(--match-glow-a);
+      border-color: var(--match-border);
+      animation: matchPulse 4.2s ease-in-out infinite;
+    }
+
+    .status-chip.is-match::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, var(--match-sheen), transparent);
+      animation: matchSheen 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .status-chip.is-match .status-dot {
+      background: var(--match-accent);
+      opacity: 1;
+    }
+
+    /* Filter palette bindings (applied to matched rows & status chips inside the table/grid) */
+    .pull-pill.filter-won,
+    tbody tr.filter-won,
+    .status-chip.filter-won {
+      --match-accent: var(--match-win-accent);
+      --match-soft: var(--match-win-soft);
+      --match-border: var(--match-win-border);
+      --match-glow-a: var(--match-win-glow-a);
+      --match-glow-b: var(--match-win-glow-b);
+      --match-shadow-a: var(--match-win-shadow-a);
+      --match-shadow-b: var(--match-win-shadow-b);
+      --match-sheen: var(--match-win-sheen);
+      --match-row-tint: var(--match-win-row-tint);
+      --match-row-tint-hover: var(--match-win-row-tint-hover);
+    }
+
+    .filter-radiance,
+    .pull-pill.filter-radiance,
+    tbody tr.filter-radiance,
+    .status-chip.filter-radiance {
+      --match-accent: var(--match-radiance-accent);
+      --match-soft: var(--match-radiance-soft);
+      --match-border: var(--match-radiance-border);
+      --match-glow-a: var(--match-radiance-glow-a);
+      --match-glow-b: var(--match-radiance-glow-b);
+      --match-shadow-a: var(--match-radiance-shadow-a);
+      --match-shadow-b: var(--match-radiance-shadow-b);
+      --match-sheen: var(--match-radiance-sheen);
+      --match-row-tint: var(--match-radiance-row-tint);
+      --match-row-tint-hover: var(--match-radiance-row-tint-hover);
+    }
+
+    .filter-anniversary,
+    .pull-pill.filter-anniversary,
+    tbody tr.filter-anniversary,
+    .status-chip.filter-anniversary {
+      --match-accent: var(--match-anniv-accent);
+      --match-soft: var(--match-anniv-soft);
+      --match-border: var(--match-anniv-border);
+      --match-glow-a: var(--match-anniv-glow-a);
+      --match-glow-b: var(--match-anniv-glow-b);
+      --match-shadow-a: var(--match-anniv-shadow-a);
+      --match-shadow-b: var(--match-anniv-shadow-b);
+      --match-sheen: var(--match-anniv-sheen);
+      --match-row-tint: var(--match-anniv-row-tint);
+      --match-row-tint-hover: var(--match-anniv-row-tint-hover);
+    }
+
+    .filter-early,
+    .pull-pill.filter-early,
+    tbody tr.filter-early,
+    .status-chip.filter-early {
+      --match-accent: var(--match-early-accent);
+      --match-soft: var(--match-early-soft);
+      --match-border: var(--match-early-border);
+      --match-glow-a: var(--match-early-glow-a);
+      --match-glow-b: var(--match-early-glow-b);
+      --match-shadow-a: var(--match-early-shadow-a);
+      --match-shadow-b: var(--match-early-shadow-b);
+      --match-sheen: var(--match-early-sheen);
+      --match-row-tint: var(--match-early-row-tint);
+      --match-row-tint-hover: var(--match-early-row-tint-hover);
+    }
+
+    .filter-high,
+    .pull-pill.filter-high,
+    tbody tr.filter-high,
+    .status-chip.filter-high {
+      --match-accent: var(--match-high-accent);
+      --match-soft: var(--match-high-soft);
+      --match-border: var(--match-high-border);
+      --match-glow-a: var(--match-high-glow-a);
+      --match-glow-b: var(--match-high-glow-b);
+      --match-shadow-a: var(--match-high-shadow-a);
+      --match-shadow-b: var(--match-high-shadow-b);
+      --match-sheen: var(--match-high-sheen);
+      --match-row-tint: var(--match-high-row-tint);
+      --match-row-tint-hover: var(--match-high-row-tint-hover);
+    }
+
+    .filter-standard,
+    .pull-pill.filter-standard,
+    tbody tr.filter-standard,
+    .status-chip.filter-standard {
+      --match-accent: var(--match-loss-accent);
+      --match-soft: var(--match-loss-soft);
+      --match-border: var(--match-loss-border);
+      --match-glow-a: var(--match-loss-glow-a);
+      --match-glow-b: var(--match-loss-glow-b);
+      --match-shadow-a: var(--match-loss-shadow-a);
+      --match-shadow-b: var(--match-loss-shadow-b);
+      --match-sheen: var(--match-loss-sheen);
+      --match-row-tint: var(--match-loss-row-tint);
+      --match-row-tint-hover: var(--match-loss-row-tint-hover);
+    }
+
+    .empty-state {
+      padding: 40px 16px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 820px) {
+      .metrics-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .metric-cell:nth-child(3) {
+        border-right: none;
+      }
+      .metric-cell:nth-child(-n+3) {
+        border-bottom: 1px solid var(--border-neutral);
+      }
+      .metric-cell:last-child .info-tooltip {
+        right: -12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .filter-pills {
+        width: 100%;
+        gap: 5px;
+      }
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .sort-select {
+        flex: 1;
+      }
+      .grid-wrap {
+        padding: 12px;
+      }
+      .pill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(42px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      }
+      .top-bar {
+        align-items: stretch;
+      }
+      .banner-tabs {
+        width: 100%;
+      }
+      .banner-tab {
+        flex: 1;
+        justify-content: center;
+      }
+      .metrics-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-cell {
+        border-right: 1px solid var(--border-neutral) !important;
+        border-bottom: 1px solid var(--border-neutral) !important;
+      }
+      .metric-cell:nth-child(2n) {
+        border-right: none !important;
+      }
+      .metric-cell:nth-last-child(-n+2) {
+        border-bottom: none !important;
+      }
+      .metric-value {
+        font-size: 15.5px;
+      }
+      .pity-cell {
+        min-width: 104px;
+      }
+      thead th, tbody td {
+        padding: 9px 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .pill-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (hover: none) {
+      .info-tooltip {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .bg-orb,
+      .bg-stars,
+      .anim-item,
+      .brand-title,
+      #contentArea,
+      .metrics-bar::before,
+      .panel::before,
+      .metric-label-row svg,
+      .metric-value.is-updated,
+      .pull-pill,
+      .pull-pill.is-match,
+      .pull-pill.is-match::after,
+      tbody tr,
+      .pity-fill,
+      .status-chip.is-match,
+      .status-chip.is-match::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb--a"></div>
+    <div class="bg-orb bg-orb--b"></div>
+    <div class="bg-orb bg-orb--c"></div>
+    <div class="bg-stars"></div>
+  </div>
+  <div class="shell">
+    <!-- 1. Top Bar -->
+    <header class="top-bar anim-item" style="animation-delay: 10ms;">
+      <div class="brand-row">
+        <h1 class="brand-title">Wish History</h1>
+      </div>
+      <div class="banner-tabs" role="tablist" aria-label="Banner Switcher">
+        <button type="button" class="banner-tab active" role="tab" aria-selected="true" data-banner="character">
+          Character <span id="charBannerCount" class="banner-count">0</span>
+        </button>
+        <button type="button" class="banner-tab" role="tab" aria-selected="false" data-banner="weapon">
+          Weapon <span id="weaponBannerCount" class="banner-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Refined 6-Column Analytics Bar -->
+    <section class="metrics-bar anim-item" style="animation-delay: 35ms;" aria-label="Banner Statistics">
+      <div class="metric-cell">
+        <div class="metric-label-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>5★ Pulls</span>
+        </div>
+        <div class="metric-value-row">
+          <span id="metricFiveStar" class="metric-value">0</span>
+        </div>
+      </div>
+
+      <div class="metric-cell">
+        <div class="metric-label-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Total Pulls</span>
+        </div>
+        <div class="metric-value-row">
+          <span id="metricTotalPulls" class="metric-value">0</span>
+        </div>
+      </div>
+
+      <div class="metric-cell">
+        <div class="metric-label-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 20 12 12 22 4 12 12 2" />
+          </svg>
+          <span>Primogems</span>
+        </div>
+        <div class="metric-value-row">
+          <span id="metricPrimos" class="metric-value">0</span>
+        </div>
+      </div>
+
+      <div class="metric-cell">
+        <div class="metric-label-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18M7 14l4-4 3 3 5-6" />
+          </svg>
+          <span>Avg Pity</span>
+        </div>
+        <div class="metric-value-row">
+          <span id="metricAvgPity" class="metric-value">0.0</span>
+        </div>
+      </div>
+
+      <div class="metric-cell">
+        <div class="metric-label-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <span>Lowest Pity</span>
+        </div>
+        <div class="metric-value-row">
+          <span id="metricLowestPity" class="metric-value">0</span>
+          <span id="metricLowestName" class="metric-sub">—</span>
+        </div>
+      </div>
+
+      <div class="metric-cell">
+        <div class="metric-label-row">
+          <span id="winLabelText">50/50 Won</span>
+          <button type="button" class="info-trigger" aria-label="50/50 info">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <circle cx="12" cy="8" r="0.7" fill="currentColor" />
+            </svg>
+            <span id="winTooltipText" class="info-tooltip">
+              Winning the 50/50 chance to obtain the featured event 5★ character instead of a standard banner character.
+            </span>
+          </button>
+        </div>
+        <div class="metric-value-row">
+          <span id="metricWinCount" class="metric-value">0</span>
+          <span id="metricWinRate" class="metric-badge">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Pulls Container -->
+    <section class="panel anim-item" style="animation-delay: 60ms;">
+      <div class="toolbar">
+        <div id="filterBar" class="filter-pills" role="group" aria-label="Filter pulls"></div>
+
+        <div class="toolbar-right">
+          <select id="sortSelect" class="sort-select" aria-label="Sort pulls">
+            <option value="order">Order</option>
+            <option value="pity-asc">Pity ↑</option>
+            <option value="pity-desc">Pity ↓</option>
+            <option value="name-asc">Name A–Z</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="view-btn active" data-view="grid" title="Grid view" aria-label="Grid view">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </button>
+            <button type="button" class="view-btn" data-view="table" title="Table view" aria-label="Table view">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="contentArea"></div>
+    </section>
+  </div>
+
+  <script>
+    // Standard 50/50 loss roster (used to distinguish lost 50/50s from featured/rate-up pulls)
+    const STANDARD_CHARACTERS = new Set([
+      'Dehya',
+      'Diluc',
+      'Jean',
+      'Keqing',
+      'Mona',
+      'Qiqi',
+      'Tighnari',
+      'Mizuki'
+    ]);
+
+    // Read-only pull data (edit code directly to add/remove pulls)
+    const CHARACTER_PULLS = [
+      { name: 'Kinich', pity: 11, status: 'won' },
+      { name: 'Diluc', pity: 0, status: 'anniversary' },
+      { name: 'Jean', pity: 80, status: 'standard' },
+      { name: 'Xilonen', pity: 25, status: 'guaranteed' },
+      { name: 'Nahida', pity: 53, status: 'won' },
+      { name: 'Qiqi', pity: 12, status: 'standard' },
+      { name: 'Neuvillette', pity: 80, status: 'guaranteed' },
+      { name: 'Qiqi', pity: 80, status: 'standard' },
+      { name: 'Mavuika', pity: 10, status: 'guaranteed' },
+      { name: 'Citlali', pity: 75, status: 'radiance' },
+      { name: 'Arlecchino', pity: 23, status: 'won' },
+      { name: 'Dehya', pity: 75, status: 'standard' },
+      { name: 'Furina', pity: 79, status: 'guaranteed' },
+      { name: 'Wriothesley', pity: 19, status: 'won' },
+      { name: 'Escoffier', pity: 36, status: 'won' },
+      { name: 'Tighnari', pity: 42, status: 'standard' },
+      { name: 'Skirk', pity: 76, status: 'guaranteed' },
+      { name: 'Chasca', pity: 51, status: 'won' },
+      { name: 'Mizuki', pity: 0, status: 'anniversary' },
+      { name: 'Mizuki', pity: 60, status: 'standard' },
+      { name: 'Lauma', pity: 25, status: 'guaranteed' },
+      { name: 'Yelan', pity: 76, status: 'won' },
+      { name: 'Diluc', pity: 76, status: 'standard' },
+      { name: 'Columbina', pity: 75, status: 'guaranteed' },
+      { name: 'Qiqi', pity: 25, status: 'standard' },
+      { name: 'Ineffa', pity: 78, status: 'guaranteed' },
+      { name: 'Zibai', pity: 21, status: 'won' },
+      { name: 'Tighnari', pity: 80, status: 'standard' },
+      { name: 'Linnea', pity: 4, status: 'guaranteed' },
+      { name: 'Linnea', pity: 8, status: 'radiance' },
+      { name: 'Tighnari', pity: 36, status: 'standard' },
+      { name: 'Linnea', pity: 24, status: 'guaranteed' },
+      { name: 'Tighnari', pity: 79, status: 'standard' },
+      { name: 'Odette', pity: 79, status: 'guaranteed' },
+      { name: 'Varesa', pity: 0, status: 'anniversary' },      
+      { name: 'Mitya', pity: 79, status: 'won' },
+      { name: 'Anastasya', pity: 76, status: 'won' },
+      { name: 'Anastasya', pity: 2, status: 'won' },
+      { name: 'Danica', pity: 74, status: 'won' },
+      { name: 'Dehya', pity: 64, status: 'standard' }
+    ].map(pull => {
+      if (pull.status === 'anniversary') {
+        return { ...pull, pity: 0, status: 'anniversary' };
+      }
+      const isStandard = STANDARD_CHARACTERS.has(pull.name);
+      if (isStandard) return { ...pull, status: 'standard' };
+      return {
+        ...pull,
+        status: pull.status === 'standard' ? 'won' : pull.status
+      };
+    });
+
+    const WEAPON_PULLS = [
+      { name: 'Torrents of Spring', pity: 60, status: 'rateup' },
+      { name: 'Silverdawn', pity: 49, status: 'rateup' }
+    ];
+
+    const state = {
+      banner: 'character',
+      filter: 'all',
+      sort: 'order',
+      view: 'grid'
+    };
+
+    const PRIMO_PER_PULL = 160;
+
+    function getActivePulls() {
+      return state.banner === 'character' ? CHARACTER_PULLS : WEAPON_PULLS;
+    }
+
+    function getPityBand(pity) {
+      if (pity <= 30) return 'early';
+      if (pity < 65) return 'mid';
+      return 'high';
+    }
+
+    function getTierLabel(pity) {
+      if (pity <= 30) return 'Early';
+      if (pity < 65) return 'Mid';
+      return 'Soft / Hard';
+    }
+
+    function getStatusLabel(status) {
+      if (status === 'won') return '50/50 Won';
+      if (status === 'rateup') return 'Rate-up';
+      if (status === 'radiance') return 'Capturing Radiance';
+      if (status === 'guaranteed') return 'Guaranteed';
+      if (status === 'standard') return 'Lost 50/50';
+      if (status === 'anniversary') return 'Anniversary';
+      return 'Featured';
+    }
+
+    function isAnniversaryPull(pull) {
+      return pull.status === 'anniversary';
+    }
+
+    function matchesFilter(pull, filter) {
+      if (filter === 'all') return true;
+      if (filter === 'anniversary') return isAnniversaryPull(pull);
+      if (isAnniversaryPull(pull)) return false;
+      if (filter === 'won') return pull.status === 'won' || pull.status === 'rateup';
+      if (filter === 'radiance') return pull.status === 'radiance';
+      if (filter === 'early') return pull.pity <= 30;
+      if (filter === 'high') return pull.pity >= 65;
+      if (filter === 'standard') return STANDARD_CHARACTERS.has(pull.name);
+      return true;
+    }
+
+    function hydrateStats() {
+      const pulls = getActivePulls();
+      const countedPulls = pulls.filter(p => !isAnniversaryPull(p));
+      const fiveStars = countedPulls.length;
+      const totalPulls = countedPulls.reduce((acc, p) => acc + p.pity, 0);
+      const primos = totalPulls * PRIMO_PER_PULL;
+      const avgPity = fiveStars ? (totalPulls / fiveStars).toFixed(1) : '0.0';
+
+      let lowest = countedPulls[0] || { name: '—', pity: 0 };
+      for (const p of countedPulls) {
+        if (p.pity < lowest.pity) lowest = p;
+      }
+
+      const wins = countedPulls.filter(p => p.status === 'won' || p.status === 'rateup' || p.status === 'radiance').length;
+      const winRate = fiveStars ? Math.round((wins / fiveStars) * 100) : 0;
+
+      const charCountEl = document.getElementById('charBannerCount');
+      const weaponCountEl = document.getElementById('weaponBannerCount');
+      if (charCountEl) charCountEl.textContent = CHARACTER_PULLS.filter(p => !isAnniversaryPull(p)).length;
+      if (weaponCountEl) weaponCountEl.textContent = WEAPON_PULLS.filter(p => !isAnniversaryPull(p)).length;
+
+      document.getElementById('metricFiveStar').textContent = fiveStars;
+      document.getElementById('metricTotalPulls').textContent = totalPulls.toLocaleString();
+      document.getElementById('metricPrimos').textContent = primos.toLocaleString();
+      document.getElementById('metricAvgPity').textContent = avgPity;
+      document.getElementById('metricLowestPity').textContent = lowest.pity;
+      document.getElementById('metricLowestName').textContent = lowest.name;
+      document.getElementById('metricWinCount').textContent = wins;
+      document.getElementById('metricWinRate').textContent = `${winRate}%`;
+
+      document.querySelectorAll('.metric-value').forEach(el => {
+        el.classList.remove('is-updated');
+        void el.offsetWidth;
+        el.classList.add('is-updated');
+      });
+
+      const isWeapon = state.banner === 'weapon';
+      document.getElementById('winLabelText').textContent = isWeapon ? 'Rate-up' : '50/50 Won';
+      document.getElementById('winTooltipText').textContent = isWeapon
+        ? 'Featured 5★ weapon obtained on the Epitomized Path / rate-up banner.'
+        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Mizuki.';
+    }
+
+    function renderFilters() {
+      const pulls = getActivePulls();
+      const isWeapon = state.banner === 'weapon';
+      const filters = isWeapon
+        ? [{ id: 'all', label: 'All', count: pulls.length }]
+        : [
+            { id: 'all', label: 'All', count: pulls.length },
+            { id: 'won', label: '50/50 Won', count: pulls.filter(p => matchesFilter(p, 'won')).length },
+            { id: 'radiance', label: 'Radiance', count: pulls.filter(p => matchesFilter(p, 'radiance')).length },
+            { id: 'anniversary', label: 'Anniversary', count: pulls.filter(p => matchesFilter(p, 'anniversary')).length },
+            { id: 'early', label: '≤30', count: pulls.filter(p => matchesFilter(p, 'early')).length },
+            { id: 'high', label: '≥65', count: pulls.filter(p => matchesFilter(p, 'high')).length },
+            { id: 'standard', label: 'Lost 50/50', count: pulls.filter(p => matchesFilter(p, 'standard')).length }
+          ];
+
+      if (!filters.some(f => f.id === state.filter)) {
+        state.filter = 'all';
+      }
+
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = filters.map(f => `
+        <button type="button" class="filter-btn ${state.filter === f.id ? 'active' : ''}" data-filter="${f.id}">
+          <span>${f.label}</span>
+          <span class="filter-count">${f.count}</span>
+        </button>
+      `).join('');
+
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          render();
+        });
+      });
+    }
+
+    function getFilteredAndSortedPulls() {
+      const indexed = getActivePulls().map((pull, idx) => ({ ...pull, index: idx + 1 }));
+      const items = indexed.slice();
+
+      if (state.sort === 'pity-asc') items.sort((a, b) => a.pity - b.pity || a.index - b.index);
+      else if (state.sort === 'pity-desc') items.sort((a, b) => b.pity - a.pity || a.index - b.index);
+      else if (state.sort === 'name-asc') items.sort((a, b) => a.name.localeCompare(b.name) || a.index - b.index);
+
+      return items;
+    }
+
+    function renderContent() {
+      const items = getFilteredAndSortedPulls();
+      const area = document.getElementById('contentArea');
+      area.style.animation = 'none';
+      void area.offsetWidth;
+      area.style.animation = 'panelSwap 0.24s cubic-bezier(0.22, 1, 0.36, 1) both';
+
+      if (!items.length) {
+        area.innerHTML = `<div class="empty-state">No pulls match this filter.</div>`;
+        return;
+      }
+
+      const isFiltering = state.filter !== 'all';
+      const filterClass = isFiltering ? `filter-${state.filter}` : '';
+
+      if (state.view === 'grid') {
+        area.innerHTML = `
+          <div class="grid-wrap">
+            <div class="pill-grid">
+              ${items.map((p, i) => {
+                const isFree = isAnniversaryPull(p);
+                const isMatch = matchesFilter(p, state.filter);
+                const stateClass = isFiltering ? (isMatch ? `is-match ${filterClass}` : 'is-dimmed') : '';
+                const delay = Math.min(i * 18, 280);
+                return `
+                  <div class="pull-pill ${stateClass}" style="animation-delay: ${delay}ms;" title="#${p.index} · ${getStatusLabel(p.status)}">
+                    <span class="pull-name">${p.name}</span>
+                    <span class="pull-pity ${isFree ? 'pity-free' : `pity-${getPityBand(p.pity)}`}">${isFree ? 'Free' : p.pity}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const cap = state.banner === 'weapon' ? 80 : 90;
+        area.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Pity Meter</th>
+                  <th>Tier</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map((p, i) => {
+                  const isFree = isAnniversaryPull(p);
+                  const isMatch = matchesFilter(p, state.filter);
+                  const stateClass = isFiltering ? (isMatch ? `is-match ${filterClass}` : 'is-dimmed') : '';
+                  const delay = Math.min(i * 16, 260);
+                  const band = getPityBand(p.pity);
+                  const pct = isFree ? 0 : Math.min(100, Math.round((p.pity / cap) * 100));
+                  return `
+                    <tr class="${stateClass}" style="animation-delay: ${delay}ms;">
+                      <td class="col-index">#${String(p.index).padStart(2, '0')}</td>
+                      <td class="col-name">${p.name}</td>
+                      <td>
+                        <div class="pity-cell">
+                          <span class="pity-num ${isFree ? 'pity-free' : `pity-${band}`}">${isFree ? '—' : p.pity}</span>
+                          <div class="pity-track">
+                            <div class="pity-fill ${band}" style="width: ${pct}%; animation-delay: ${delay + 90}ms;"></div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="tier-label">${isFree ? 'Anniversary' : getTierLabel(p.pity)}</td>
+                      <td>
+                        <span class="status-chip ${stateClass}">
+                          <span class="status-dot"></span>
+                          ${getStatusLabel(p.status)}
+                        </span>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function render() {
+      hydrateStats();
+      renderFilters();
+      renderContent();
+    }
+
+    document.querySelectorAll('.banner-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.banner = tab.dataset.banner;
+        document.querySelectorAll('.banner-tab').forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        render();
+      });
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderContent();
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderContent();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
