@@ -1060,17 +1060,42 @@
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
+        padding: 10px 12px;
       }
       .filter-pills {
         width: 100%;
-        gap: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 6px;
+        scroll-snap-type: x proximity;
+      }
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-btn {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 12px;
+        white-space: nowrap;
       }
       .toolbar-right {
         width: 100%;
         justify-content: space-between;
+        gap: 8px;
       }
       .sort-select {
         flex: 1;
+        height: 38px;
+        font-size: 13px;
+      }
+      .view-btn {
+        width: 40px;
+        height: 34px;
       }
       .grid-wrap {
         padding: 12px;
@@ -1079,14 +1104,22 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
+      .pull-pill {
+        min-height: 44px;
+        padding: 10px 12px;
+      }
+      .pull-name {
+        font-size: 13px;
+      }
     }
 
     @media (max-width: 520px) {
       body {
-        padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(42px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+        padding: calc(14px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
       }
       .top-bar {
         align-items: stretch;
+        gap: 10px;
       }
       .banner-tabs {
         width: 100%;
@@ -1094,11 +1127,14 @@
       .banner-tab {
         flex: 1;
         justify-content: center;
+        min-height: 40px;
+        font-size: 13px;
       }
       .metrics-bar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .metric-cell {
+        padding: 11px 12px;
         border-right: 1px solid var(--border-neutral) !important;
         border-bottom: 1px solid var(--border-neutral) !important;
       }
@@ -1111,15 +1147,26 @@
       .metric-value {
         font-size: 15.5px;
       }
+      .table-wrap {
+        margin: 0;
+      }
       .pity-cell {
-        min-width: 104px;
+        min-width: 96px;
+        gap: 7px;
       }
       thead th, tbody td {
-        padding: 9px 11px;
+        padding: 10px 10px;
+      }
+      .col-index {
+        width: 44px;
+      }
+      .status-chip {
+        font-size: 10.5px;
+        padding: 3px 7px;
       }
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 390px) {
       .pill-grid {
         grid-template-columns: 1fr;
       }
@@ -1308,7 +1355,7 @@
       'Mona',
       'Qiqi',
       'Tighnari',
-      'Mizuki'
+      'Yumemizuki Mizuki'
     ]);
 
     // Read-only pull data (edit code directly to add/remove pulls)
@@ -1319,10 +1366,10 @@
       { name: 'Xilonen', pity: 25, status: 'guaranteed' },
       { name: 'Nahida', pity: 53, status: 'won' },
       { name: 'Qiqi', pity: 12, status: 'standard' },
-      { name: 'Neuvillette', pity: 80, status: 'guaranteed' },
+      { name: 'Neuvillette', pity: 80, status: 'won' },
       { name: 'Qiqi', pity: 80, status: 'standard' },
       { name: 'Mavuika', pity: 10, status: 'guaranteed' },
-      { name: 'Citlali', pity: 75, status: 'radiance' },
+      { name: 'Citlali', pity: 75, status: 'won' },
       { name: 'Arlecchino', pity: 23, status: 'won' },
       { name: 'Dehya', pity: 75, status: 'standard' },
       { name: 'Furina', pity: 79, status: 'guaranteed' },
@@ -1331,8 +1378,7 @@
       { name: 'Tighnari', pity: 42, status: 'standard' },
       { name: 'Skirk', pity: 76, status: 'guaranteed' },
       { name: 'Chasca', pity: 51, status: 'won' },
-      { name: 'Mizuki', pity: 0, status: 'anniversary' },
-      { name: 'Mizuki', pity: 60, status: 'standard' },
+      { name: 'Yumemizuki Mizuki', pity: 60, status: 'standard' },
       { name: 'Lauma', pity: 25, status: 'guaranteed' },
       { name: 'Yelan', pity: 76, status: 'won' },
       { name: 'Diluc', pity: 76, status: 'standard' },
@@ -1341,13 +1387,12 @@
       { name: 'Ineffa', pity: 78, status: 'guaranteed' },
       { name: 'Zibai', pity: 21, status: 'won' },
       { name: 'Tighnari', pity: 80, status: 'standard' },
-      { name: 'Linnea', pity: 4, status: 'guaranteed' },
-      { name: 'Linnea', pity: 8, status: 'radiance' },
+      { name: 'Linnea', pity: 4, status: 'radiance' },
+      { name: 'Linnea', pity: 8, status: 'won' },
       { name: 'Tighnari', pity: 36, status: 'standard' },
       { name: 'Linnea', pity: 24, status: 'guaranteed' },
       { name: 'Tighnari', pity: 79, status: 'standard' },
       { name: 'Odette', pity: 79, status: 'guaranteed' },
-      { name: 'Varesa', pity: 0, status: 'anniversary' },      
       { name: 'Mitya', pity: 79, status: 'won' },
       { name: 'Anastasya', pity: 76, status: 'won' },
       { name: 'Anastasya', pity: 2, status: 'won' },
@@ -1461,7 +1506,7 @@
       document.getElementById('winLabelText').textContent = isWeapon ? 'Rate-up' : '50/50 Won';
       document.getElementById('winTooltipText').textContent = isWeapon
         ? 'Featured 5★ weapon obtained on the Epitomized Path / rate-up banner.'
-        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Mizuki.';
+        : 'Winning the 50/50 chance for a featured 5★. Standard 50/50 losses include Dehya, Diluc, Jean, Keqing, Mona, Qiqi, Tighnari, and Yumemizuki Mizuki.';
     }
 
     function renderFilters() {
