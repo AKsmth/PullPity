@@ -1049,20 +1049,14 @@
       }
       .filter-pills {
         width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        flex-wrap: wrap;
+        overflow-x: visible;
         gap: 4px;
       }
-      .filter-pills::-webkit-scrollbar {
-        display: none;
-      }
       .filter-btn {
-        flex: 0 0 auto;
-        min-height: 32px;
-        padding: 5px 9px;
-        font-size: 11.5px;
+        min-height: 30px;
+        padding: 4px 8px;
+        font-size: 11px;
         white-space: nowrap;
       }
       .toolbar-right {
@@ -1132,15 +1126,16 @@
         overflow-x: auto;
       }
       .pity-cell {
-        min-width: 92px;
+        min-width: 76px;
         gap: 6px;
       }
       thead th, tbody td {
-        padding: 9px 10px;
+        padding: 8px 8px;
       }
       .col-index {
-        width: 40px;
+        width: 36px;
       }
+      .col-tier,
       .tier-label {
         display: none;
       }
@@ -1591,10 +1586,10 @@
             <table>
               <thead>
                 <tr>
-                  <th>#</th>
+                  <th class="col-index">#</th>
                   <th>Name</th>
                   <th>Pity Meter</th>
-                  <th>Tier</th>
+                  <th class="col-tier">Tier</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -1618,7 +1613,7 @@
                           </div>
                         </div>
                       </td>
-                      <td class="tier-label">${isFree ? 'Anniversary' : getTierLabel(p.pity)}</td>
+                      <td class="tier-label col-tier">${isFree ? 'Anniversary' : getTierLabel(p.pity)}</td>
                       <td>
                         <span class="status-chip ${stateClass}">
                           <span class="status-dot"></span>
